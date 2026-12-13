@@ -1,0 +1,14 @@
+#!name=稷下書院广告过滤
+#!desc=匹配十个广告服务域名，其他网站也受影响。无需 HTTPS 解密。
+
+[Rule]
+DOMAIN,adc.tamedia.com.tw,REJECT
+DOMAIN,cdn.pubfuture-ssp.com,REJECT
+DOMAIN,cdn.holmesmind.com,REJECT
+DOMAIN,content.ad2iction.com,REJECT
+DOMAIN,cpt.geniee.jp,REJECT
+DOMAIN,js.genieessp.com,REJECT
+DOMAIN,securepubads.g.doubleclick.net,REJECT
+DOMAIN,ad-specs.guoshipartners.com,REJECT
+DOMAIN,vawpro.vm5apis.com,REJECT
+DOMAIN,man.vm5apis.com,REJECT
