@@ -1,0 +1,23 @@
+#!name=Remove-Ad 广告过滤
+#!desc=番茄小说与稷下書院。精确匹配广告域名，其他使用相同服务的应用也会受影响。
+
+[Rule]
+# 番茄小说
+DOMAIN,api-access.pangolin-sdk-toutiao.com,REJECT
+DOMAIN,api-access.pangolin-sdk-toutiao-b.com,REJECT
+DOMAIN,ads3-normal.zijieapi.com,REJECT
+DOMAIN,ads5-normal.zijieapi.com,REJECT
+DOMAIN,p6-ad-sign.byteimg.com,REJECT
+DOMAIN,p9-ad-sign.byteimg.com,REJECT
+
+# 稷下書院
+DOMAIN,adc.tamedia.com.tw,REJECT
+DOMAIN,cdn.pubfuture-ssp.com,REJECT
+DOMAIN,cdn.holmesmind.com,REJECT
+DOMAIN,content.ad2iction.com,REJECT
+DOMAIN,cpt.geniee.jp,REJECT
+DOMAIN,js.genieessp.com,REJECT
+DOMAIN,securepubads.g.doubleclick.net,REJECT
+DOMAIN,ad-specs.guoshipartners.com,REJECT
+DOMAIN,vawpro.vm5apis.com,REJECT
+DOMAIN,man.vm5apis.com,REJECT
