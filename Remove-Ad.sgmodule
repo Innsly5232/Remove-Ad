@@ -1,5 +1,7 @@
 #!name=Remove-Ad 广告过滤
-#!desc=番茄小说与稷下書院。含视频域名过滤和 is.snssdk.com 路径重写，可能影响视频播放及阅读解锁。
+#!desc=综合版 2026.12.15 · 应用、网页和小说广告。视频与奖励解锁可能受影响。仅追加 is.snssdk.com 解密。
+# 域名筛选参考 AWAvenue、blackmatrix7、217heidai 和墨鱼去开屏公开存档，来源及回退见仓库 README。
+# 参考 sve1r/Rules-For-Quantumult-X (TomatoNovel) 与 zqzess/rule_for_quantumultX (FanQieNovel)
 
 [Rule]
 # 番茄小说
@@ -17,6 +19,16 @@ DOMAIN,ads3-normal-gl2.zijieapi.com,REJECT
 DOMAIN,ads5-normal-gl2.zijieapi.com,REJECT
 DOMAIN,v3-novelapp.ixigua.com,REJECT
 
+# 广告接口与素材分片，前面的精确规则保留作兼容
+DOMAIN-WILDCARD,ads*-normal-*.zijieapi.com,REJECT
+DOMAIN-WILDCARD,ads*-normal.zijieapi.com,REJECT
+DOMAIN-WILDCARD,p*-ad-sign.byteimg.com,REJECT
+DOMAIN-WILDCARD,lf*-ad-union-sdk.pglstatp-toutiao.com,REJECT
+DOMAIN-WILDCARD,api-access.pangolin-sdk-toutiao-*.com,REJECT
+
+# 奖励视频拦截可能影响继续阅读
+DOMAIN,lf-reward-video.bytedcdn.com,REJECT
+
 # 稷下書院
 DOMAIN,adc.tamedia.com.tw,REJECT
 DOMAIN,cdn.pubfuture-ssp.com,REJECT
@@ -29,8 +41,145 @@ DOMAIN,ad-specs.guoshipartners.com,REJECT
 DOMAIN,vawpro.vm5apis.com,REJECT
 DOMAIN,man.vm5apis.com,REJECT
 
+# 开屏广告与预加载
+DOMAIN,ad.12306.cn,REJECT
+DOMAIN,ad.mcloud.139.com,REJECT
+DOMAIN,ad.cj.sina.cn,REJECT
+DOMAIN,ad.lofter.com,REJECT
+DOMAIN,ad.seeyouyima.com,REJECT
+DOMAIN,saad.ms.zhangyue.net,REJECT
+DOMAIN,mi.gdt.qq.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN,ad-splash.hktvmall.com,REJECT
+DOMAIN,ad-splash-tracking.hktvmall.com,REJECT
+DOMAIN,bootpreload.uve.weibo.com,REJECT
+DOMAIN,splashqqlive.gtimg.com,REJECT
+DOMAIN,splashimgbssdl.yun.kugou.com,REJECT
+DOMAIN,startup.oupeng.com,REJECT
+
+# 出行、资讯和生活服务
+DOMAIN,optimus-ads.amap.com,REJECT
+DOMAIN,optimus-ads-ykx.amap.com,REJECT
+DOMAIN,ad.51wnl.com,REJECT
+DOMAIN,ad.bwton.com,REJECT
+DOMAIN,ad.maoyan.com,REJECT
+DOMAIN,ad-sdk-config.youdao.com,REJECT
+DOMAIN,ad.bn.netease.com,REJECT
+DOMAIN,adapi.izuiyou.com,REJECT
+DOMAIN,api-ad-product.huxiu.com,REJECT
+DOMAIN,ad.life.360.cn,REJECT
+DOMAIN,bdad.123pan.cn,REJECT
+DOMAIN,adsp.xunlei.com,REJECT
+DOMAIN,ad.toutiao.com,REJECT
+DOMAIN,ad.zijieapi.com,REJECT
+DOMAIN,addata.jd.com,REJECT
+DOMAIN,ad.partner.gifshow.com,REJECT
+
+# 社交与信息流广告素材
+DOMAIN,adimg.uve.weibo.com,REJECT
+DOMAIN,adstrategy.biz.weibo.com,REJECT
+DOMAIN,ad4.sina.com.cn,REJECT
+DOMAIN,adbox.sina.com.cn,REJECT
+DOMAIN,ads-img-al.xhscdn.com,REJECT
+DOMAIN,ads-img-bak.xhscdn.com,REJECT
+DOMAIN,ads-img-qc.xhscdn.com,REJECT
+DOMAIN,ads-video-al.xhscdn.com,REJECT
+DOMAIN,ads-video-qc.xhscdn.com,REJECT
+DOMAIN,ads-vp5.xhscdn.com,REJECT
+DOMAIN,ads.finance.yahoo.com,REJECT
+
+# 音频与视频广告
+DOMAIN,ad.ximalaya.com,REJECT
+DOMAIN,adse.wsa.ximalaya.com,REJECT
+DOMAIN,adse.ximalaya.com,REJECT
+DOMAIN,adsebs.ximalaya.com,REJECT
+DOMAIN,ad-cdn.qingting.fm,REJECT
+DOMAIN,ad.qingting.fm,REJECT
+DOMAIN,mobilead.kuwo.cn,REJECT
+DOMAIN,ad.tencentmusic.com,REJECT
+DOMAIN,adcdn.tencentmusic.com,REJECT
+DOMAIN,adexpo.tencentmusic.com,REJECT
+DOMAIN,ads.service.kugou.com,REJECT
+DOMAIN,adserviceretry.kugou.com,REJECT
+DOMAIN,adsfile.qq.com,REJECT
+DOMAIN,adslvfile.qq.com,REJECT
+DOMAIN,adstextview.qq.com,REJECT
+DOMAIN,ad.api.3g.youku.com,REJECT
+DOMAIN,adx-open-service.youku.com,REJECT
+DOMAIN,ad.cctv.com,REJECT
+DOMAIN,ad.player.baidu.com,REJECT
+DOMAIN,api.aqyad.com,REJECT
+DOMAIN,adxserver.ad.cmvideo.cn,REJECT
+
+# 应用内广告平台
+DOMAIN,c2.gdt.qq.com,REJECT
+DOMAIN,canvas-cdn.gdt.qq.com,REJECT
+DOMAIN,ii.gdt.qq.com,REJECT
+DOMAIN,q.i.gdt.qq.com,REJECT
+DOMAIN,adsmind.gdtimg.com,REJECT
+DOMAIN,adsmind.ugdtimg.com,REJECT
+DOMAIN,adserver.unityads.unity3d.com,REJECT
+DOMAIN,auction.unityads.unity3d.com,REJECT
+DOMAIN,ads.inmobi.com,REJECT
+DOMAIN,adservice.sigmob.cn,REJECT
+DOMAIN,adx.tuia.cn,REJECT
+DOMAIN,adx-bj-req.anythinktech.com,REJECT
+DOMAIN,adx-bj.anythinktech.com,REJECT
+DOMAIN,adx-cn.anythinktech.com,REJECT
+DOMAIN,adx-os.anythinktech.com,REJECT
+DOMAIN,adx.anythinktech.com,REJECT
+DOMAIN,ms.applovin.com,REJECT
+DOMAIN,ms4.applovin.com,REJECT
+DOMAIN,d.applovin.com,REJECT
+DOMAIN,api.ad.xiaomi.com,REJECT
+DOMAIN,globalapi.ad.xiaomi.com,REJECT
+DOMAIN,e.ad.xiaomi.com,REJECT
+
+# 网页广告与广告位竞价
+DOMAIN,pagead2.googlesyndication.com,REJECT
+DOMAIN,pagead2.googleadservices.com,REJECT
+DOMAIN,googleads.g.doubleclick.net,REJECT
+DOMAIN,googleads.g.doubleclick-cn.net,REJECT
+DOMAIN,ad.doubleclick.net,REJECT
+DOMAIN,pubads.g.doubleclick.net,REJECT
+DOMAIN,afs.googlesyndication.com,REJECT
+DOMAIN,tpc.googlesyndication.com,REJECT
+DOMAIN,partner.googleadservices.com,REJECT
+DOMAIN,s.amazon-adsystem.com,REJECT
+DOMAIN,ads.pubmatic.com,REJECT
+DOMAIN,hbopenbid.pubmatic.com,REJECT
+DOMAIN,fastlane.rubiconproject.com,REJECT
+DOMAIN,ib.adnxs.com,REJECT
+DOMAIN,prebid.a-mo.net,REJECT
+DOMAIN,adserver.adtechus.com,REJECT
+DOMAIN,pagead2.googlesyndication-cn.com,REJECT
+DOMAIN,static.criteo.net,REJECT
+DOMAIN,bidder.criteo.com,REJECT
+DOMAIN,ads.stickyadstv.com,REJECT
+DOMAIN,a.teads.tv,REJECT
+DOMAIN,widgets.outbrain.com,REJECT
+DOMAIN,cpro.baidustatic.com,REJECT
+DOMAIN,cbjs.baidu.com,REJECT
+DOMAIN,adscdn.baidu.com,REJECT
+DOMAIN,cpro.baidu.com,REJECT
+DOMAIN,pos.baidu.com,REJECT
+DOMAIN,ifs.tanx.com,REJECT
+DOMAIN,ef-dongfeng.tanx.com,REJECT
+DOMAIN,image-ad.sm.cn,REJECT
+
+# 广告测量与追踪
+DOMAIN,adstats.tencentmusic.com,REJECT
+DOMAIN,rpt.gdt.qq.com,REJECT
+DOMAIN,mobads-logs.baidu.com,REJECT
+DOMAIN,adtrack.quark.cn,REJECT
+DOMAIN,adstat.izuiyou.com,REJECT
+DOMAIN,adlog.vivo.com.cn,REJECT
+DOMAIN,log.ad.xiaomi.com,REJECT
+DOMAIN,adtracker.medproad.com,REJECT
+
 [URL Rewrite]
-^https://is\.snssdk\.com(:443)?/api/ad/union/sdk/get_ads/?(\?.*)?$ - reject
+^https://is\.snssdk\.com(:443)?/api/ad/union/sdk/(get_ads|stats|settings)/?(\?.*)?$ - reject
+^http://[a-zA-Z0-9-]+\.byteimg\.com(:80)?/(ad-app-package|web\.business\.image)(/|\?|$) - reject
 
 [MITM]
 hostname = %APPEND% is.snssdk.com

@@ -1,36 +1,40 @@
 # Remove-Ad · 小火箭广告过滤
 
-在 Shadowrocket 订阅一次，即可同时过滤番茄小说和稷下書院的广告。以后只需刷新这一个模块，无需切换主配置。
+在 Shadowrocket 用一个模块过滤部分应用开屏广告、网页广告、番茄小说和稷下書院广告。所有规则随模块一起下载，无外部脚本。不改节点、DNS、默认代理或分流策略组。
 
-## 统一订阅地址
+## 原订阅地址
 
 ```text
 https://raw.githubusercontent.com/Innsly5232/Remove-Ad/main/Remove-Ad.sgmodule
 ```
 
-## 在 iPhone 或 iPad 上启用
-
-1. 复制上面的地址，打开 Shadowrocket →「配置」→「模块」→ 右上角「＋」，粘贴并下载。
-2. 勾选「Remove-Ad 广告过滤」。如果之前装过「番茄小说广告过滤」或「稷下書院广告过滤」，取消勾选旧模块即可，无需删除。
-3. 在首页将「全局路由」设为「配置」，打开连接开关，再重新打开番茄小说或刷新网页。
-
-已有订阅时，在模块列表刷新 Remove-Ad 并重新连接。确认已包含下方增强规则后，可停用旧的本地番茄增强模块，避免重复匹配。模块不修改节点、DNS 或默认代理策略。
-
-## 番茄小说增强过滤
-
-- 统一模块已包含 `ads3-normal-lf.zijieapi.com`、`ads3-normal-gl2.zijieapi.com`、`ads5-normal-gl2.zijieapi.com` 和 `v3-novelapp.ixigua.com`。所有域名规则均可在关闭 HTTPS 解密时使用。
-- 本模块向 HTTPS 解密列表追加 `is.snssdk.com`，仅对该主机的 `/api/ad/union/sdk/get_ads` 请求执行拒绝重写。该重写需要开启 HTTPS 解密并信任本机证书。开启后，其他应用访问该主机的 HTTPS 流量也可能被解密。只需域名过滤时可保持解密关闭。
-- 拦截视频不能解锁章节。如果正常视频或「看广告继续阅读」无法加载，请暂时停用本模块和重复的本地规则，重新连接后再试。
+- 已订阅时，在「配置 → 模块」刷新 **Remove-Ad 广告过滤**，确认描述含「综合版 2026.12.15」，再重新连接。
+- 首次使用时，复制上面的地址，在「配置 → 模块 → ＋」粘贴并启用。首页「全局路由」选择「配置」。
+- 可以同时启用其他模块。建议关闭重复的番茄、稷下書院和本地增强测试模块，便于排查。
 
 ## 过滤范围
 
-| 来源 | 精确匹配的域名数 | 使用提示 |
-| --- | ---: | --- |
-| 番茄小说 | 12 | 可能仍有章节广告，奖励视频也可能无法播放。 |
-| 稷下書院（look.twword.com、www.novel543.com） | 10 | 网页可能保留空白广告位，可尝试 Chrome 的阅读模式。 |
+| 分类 | 处理方式 |
+| --- | --- |
+| 应用与开屏 | 筛选 12306、高德、微博、小红书、喜马拉雅等应用的广告或素材域名，以及部分广告平台和测量服务。 |
+| Chrome 等浏览器 | 拦截部分广告投放与竞价请求。网页可能保留空位，也可能显示与正文同域的广告。 |
+| 番茄小说 | 保留原有域名，增加广告服务、素材分片和奖励视频拦截。拒绝视频请求不会赋予阅读权限。 |
+| 稷下書院 | 保留 look.twword.com 和 www.novel543.com 的 10 条第三方广告域名规则。 |
 
-规则会影响所有通过 Shadowrocket 访问这些域名的应用和网站。如果其他应用出现异常，先停用合并模块再重试。
+模块含 145 条精确域名、5 条通配域名和 2 条路径重写。为兼容旧配置，部分精确域名也会被通配规则覆盖。规则按主机和路径生效，其他应用使用相同服务时也会受到影响。
 
-## 旧订阅
+域名过滤无需解密。HTTPS 重写仅向解密列表追加 `is.snssdk.com`，匹配广告 SDK 的 get_ads、stats、settings 路径。需已开启 HTTPS 解密并信任本机证书，该主机的其他 HTTPS 请求也可能被解密。另一条重写只匹配明文 HTTP 广告素材。
 
-原有的 [番茄小说](https://raw.githubusercontent.com/Innsly5232/Remove-Ad/main/Fanqie-AdBlock.sgmodule) 和 [稷下書院](https://raw.githubusercontent.com/Innsly5232/Remove-Ad/main/Novel543.sgmodule) 链接保留，方便只需其中一组规则的用户。后续新增规则以统一订阅为准。
+## 排查与回退
+
+若出现网络错误、视频无法播放、章节不能继续阅读，先停用本模块并重新连接，对照测试。需要保留旧版时，停用综合版，单独导入[上一版 22 条规则](https://raw.githubusercontent.com/Innsly5232/Remove-Ad/b2ef763fabe560d223c6beb0a7556365d91df46e/Remove-Ad.sgmodule)。固定版本不会自动跟随主分支更新。
+
+仍可单独使用[番茄小说](https://raw.githubusercontent.com/Innsly5232/Remove-Ad/main/Fanqie-AdBlock.sgmodule)或[稷下書院](https://raw.githubusercontent.com/Innsly5232/Remove-Ad/main/Novel543.sgmodule)旧订阅。新增规则以统一模块为准。
+
+## 规则参考
+
+- 综合与网页域名参考[秋风纯广告版](https://github.com/TG-Twilight/AWAvenue-Ads-Rule)、[blackmatrix7](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket/Advertising) 和 [217heidai](https://github.com/217heidai/adblockfilters)。
+- 开屏域名参考[墨鱼去开屏](https://github.com/ddgksf2013/ddgksf2013)的 [2025-08-04 公开存档](https://gist.github.com/SimpleMaxR/2e93127c2d666cd3d89ffc985f6fa150)，仅选取广告主机，不执行存档脚本。
+- 小说规则参考 [sve1r](https://github.com/sve1r/Rules-For-Quantumult-X/blob/692aec6a28c0d7c1d44d69febb581632a8175e9f/Rules/App/TomatoNovel.list) 和 [zqzess](https://github.com/zqzess/rule_for_quantumultX/blob/97d9aa430ccd8e2c012ad2f12119b61d4afff72a/QuantumultX/rewrite/FanQieNovel.qxrewrite)。
+
+规则经筛选后随本仓库版本发布，不会自动跟随上游变化。
