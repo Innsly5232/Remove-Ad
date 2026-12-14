@@ -20,7 +20,7 @@ https://raw.githubusercontent.com/Innsly5232/Remove-Ad/main/Remove-Ad.sgmodule
 
 | 来源 | 精确匹配的域名数 | 使用提示 |
 | --- | ---: | --- |
-| 番茄小说 | 6 | 可能仍有章节广告，奖励视频也可能无法播放。 |
+| 番茄小说 | 8 | 可能仍有章节广告，奖励视频也可能无法播放。 |
 | 稷下書院（look.twword.com、www.novel543.com） | 10 | 网页可能保留空白广告位，可尝试 Chrome 的阅读模式。 |
 
 规则会影响所有通过 Shadowrocket 访问这些域名的应用和网站。如果其他应用出现异常，先停用合并模块再重试。
