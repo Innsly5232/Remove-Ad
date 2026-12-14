@@ -1,5 +1,5 @@
 #!name=Remove-Ad 广告过滤
-#!desc=综合版 2026.12.15 · 应用、网页和小说广告。视频与奖励解锁可能受影响。仅追加 is.snssdk.com 解密。
+#!desc=开屏增强版 2026.12.15-r2 · 新增淘宝、闲鱼、拼多多、美团配送、去哪儿。共追加 7 个解密主机，可能影响登录、下单和视频阅读。
 # 域名筛选参考 AWAvenue、blackmatrix7、217heidai 和墨鱼去开屏公开存档，来源及回退见仓库 README。
 # 参考 sve1r/Rules-For-Quantumult-X (TomatoNovel) 与 zqzess/rule_for_quantumultX (FanQieNovel)
 
@@ -181,5 +181,16 @@ DOMAIN,adtracker.medproad.com,REJECT
 ^https://is\.snssdk\.com(:443)?/api/ad/union/sdk/(get_ads|stats|settings)/?(\?.*)?$ - reject
 ^http://[a-zA-Z0-9-]+\.byteimg\.com(:80)?/(ad-app-package|web\.business\.image)(/|\?|$) - reject
 
+# 开屏专项。按主机解密，仅对下列接口返回空响应。
+# 淘宝与闲鱼，允许网关附带数字版本号
+^https?://guide-acs\.m\.taobao\.com(:443)?/gw/mtop\.taobao\.wireless\.home\.splash\.awesome\.get(/[0-9]+(\.[0-9]+)*)?/?(\?.*)?$ - reject-200
+^https?://acs\.m\.goofish\.com(:443)?/gw/mtop(\.[A-Za-z0-9_-]+)*\.splash\.ads(/[0-9]+(\.[0-9]+)*)?/?(\?.*)?$ - reject-200
+# 拼多多
+^https?://api\.(pinduoduo|yangkeduo)\.com(:443)?/api/cappuccino/splash/?(\?.*)?$ - reject-200
+# 美团配送
+^https?://peisongapi\.meituan\.com(:443)?/client/getInitiateImage/?(\?.*)?$ - reject-200
+# 去哪儿，限定开屏参数
+^https?://client\.qunar\.com(:443)?/pitcher-proxy/?\?((?!qrt=)[^&]*&)*qrt=p_splashAd(&(?!qrt=)[^&]*)*$ - reject-200
+
 [MITM]
-hostname = %APPEND% is.snssdk.com
+hostname = %APPEND% is.snssdk.com, guide-acs.m.taobao.com, acs.m.goofish.com, api.pinduoduo.com, api.yangkeduo.com, peisongapi.meituan.com, client.qunar.com
