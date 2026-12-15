@@ -8,7 +8,7 @@
 https://raw.githubusercontent.com/Innsly5232/Remove-Ad/main/Remove-Ad.sgmodule
 ```
 
-- 已订阅时，在「配置 → 模块」刷新 **Remove-Ad 广告过滤**，确认描述含「开屏增强版 2026.12.15-r2」，再重新连接。
+- 已订阅时，在「配置 → 模块」刷新 **Remove-Ad 广告过滤**，确认描述含「阅读增强版 2026.12.15-r3」，再重新连接。
 - 首次使用时，复制上面的地址，在「配置 → 模块 → ＋」粘贴并启用。首页「全局路由」选择「配置」。
 - 可以同时启用其他模块。建议关闭重复的番茄、稷下書院和本地增强测试模块，便于排查。
 
@@ -21,15 +21,19 @@ https://raw.githubusercontent.com/Innsly5232/Remove-Ad/main/Remove-Ad.sgmodule
 | 番茄小说 | 保留原有域名，增加广告服务、素材分片和奖励视频拦截。拒绝视频请求不会赋予阅读权限。 |
 | 稷下書院 | 保留 look.twword.com 和 www.novel543.com 的 10 条第三方广告域名规则。 |
 
-模块含 145 条精确域名、5 条通配域名和 7 条路径重写。为兼容旧配置，部分精确域名也会被通配规则覆盖。规则按主机和路径生效，其他应用使用相同服务时也会受到影响。
+模块含 148 条精确域名、5 条通配域名和 7 条路径重写。为兼容旧配置，部分精确域名也会被通配规则覆盖。规则按主机和路径生效，其他应用使用相同服务时也会受到影响。
 
-## 开屏增强版的解密范围
+## 番茄阅读资源过滤
+
+r3 新增对 `p3-novel.byteimg.com`、`p6-novel.byteimg.com` 和 `lf3-reading.fqnovelpic.com` 的整域名拦截，尝试减少翻页视频和底部横幅。尚未确认这些主机只提供广告。若封面、插图或正文加载异常，停用本模块和同名规则的本地测试模块，再单独导入[上一版 r2](https://raw.githubusercontent.com/Innsly5232/Remove-Ad/86650656ec2cb506a658e432ef4d778a61d359a4/Remove-Ad.sgmodule)。r2 保留开屏过滤与原有解密范围。
+
+## 开屏过滤的解密范围
 
 域名过滤无需 HTTPS 解密。启用解密且信任本机证书后，小火箭可以读取以下主机的 HTTPS 请求和响应，包括同一主机上的非广告内容。只需域名过滤时可关闭 HTTPS 解密，但这会同时影响其他依赖解密的模块。
 
-下表是新增的 5 条开屏重写，涉及 6 个指定主机。匹配后返回 HTTP 200 空响应。没有解密通配符，不加载远程脚本。
+下表是已有的 5 条开屏重写，涉及 6 个指定主机。匹配后返回 HTTP 200 空响应。没有解密通配符，不加载远程脚本。
 
-| 应用 | 新增主机 | 仅拦截 |
+| 应用 | 解密主机 | 仅拦截 |
 | --- | --- | --- |
 | 淘宝 | guide-acs.m.taobao.com | gw 下的 mtop.taobao.wireless.home.splash.awesome.get |
 | 闲鱼 | acs.m.goofish.com | gw 下以 .splash.ads 结尾的 mtop 方法 |
@@ -41,7 +45,7 @@ https://raw.githubusercontent.com/Innsly5232/Remove-Ad/main/Remove-Ad.sgmodule
 
 ## 排查与回退
 
-遇到登录、支付、下单、视频或继续阅读异常，先停用本模块并重新连接，对照测试。需要恢复升级前的解密范围时，停用增强版，单独导入[上一版综合模块](https://raw.githubusercontent.com/Innsly5232/Remove-Ad/b67244d892dba3e2a742a042dbbfdc405c7e343d/Remove-Ad.sgmodule)。上一版仅追加 is.snssdk.com。也可选择[更早的 22 条规则版](https://raw.githubusercontent.com/Innsly5232/Remove-Ad/b2ef763fabe560d223c6beb0a7556365d91df46e/Remove-Ad.sgmodule)。固定版本不会自动跟随主分支更新。
+遇到登录、支付、下单、视频或继续阅读异常，先停用本模块并重新连接，对照测试。需要缩小解密范围时，停用增强版，单独导入[早期综合模块](https://raw.githubusercontent.com/Innsly5232/Remove-Ad/b67244d892dba3e2a742a042dbbfdc405c7e343d/Remove-Ad.sgmodule)。早期综合版仅追加 is.snssdk.com。也可选择[更早的 22 条规则版](https://raw.githubusercontent.com/Innsly5232/Remove-Ad/b2ef763fabe560d223c6beb0a7556365d91df46e/Remove-Ad.sgmodule)。固定版本不会自动跟随主分支更新。
 
 仍可单独使用[番茄小说](https://raw.githubusercontent.com/Innsly5232/Remove-Ad/main/Fanqie-AdBlock.sgmodule)或[稷下書院](https://raw.githubusercontent.com/Innsly5232/Remove-Ad/main/Novel543.sgmodule)旧订阅。新增规则以统一模块为准。
 

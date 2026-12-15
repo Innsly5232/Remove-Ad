@@ -1,5 +1,5 @@
 #!name=Remove-Ad 广告过滤
-#!desc=开屏增强版 2026.12.15-r2 · 新增淘宝、闲鱼、拼多多、美团配送、去哪儿。共追加 7 个解密主机，可能影响登录、下单和视频阅读。
+#!desc=阅读增强版 2026.12.15-r3 · 新增 3 个番茄资源域名，可能影响封面、插图和阅读。仍追加 7 个解密主机。
 # 域名筛选参考 AWAvenue、blackmatrix7、217heidai 和墨鱼去开屏公开存档，来源及回退见仓库 README。
 # 参考 sve1r/Rules-For-Quantumult-X (TomatoNovel) 与 zqzess/rule_for_quantumultX (FanQieNovel)
 
@@ -28,6 +28,11 @@ DOMAIN-WILDCARD,api-access.pangolin-sdk-toutiao-*.com,REJECT
 
 # 奖励视频拦截可能影响继续阅读
 DOMAIN,lf-reward-video.bytedcdn.com,REJECT
+
+# 番茄阅读资源过滤，可能同时拦截封面与插图
+DOMAIN,p3-novel.byteimg.com,REJECT
+DOMAIN,p6-novel.byteimg.com,REJECT
+DOMAIN,lf3-reading.fqnovelpic.com,REJECT
 
 # 稷下書院
 DOMAIN,adc.tamedia.com.tw,REJECT
